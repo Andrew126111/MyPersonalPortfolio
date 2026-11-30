@@ -23,8 +23,13 @@ const jetbrainsMono = JetBrains_Mono({
 const description = "Computing (AI) student at Queen's University building full-stack AI products.";
 
 export const metadata: Metadata = {
-  // Until site.url is set (at deploy), previews resolve against localhost.
-  metadataBase: new URL(site.url || "http://localhost:3000"),
+  // site.url wins; on Vercel fall back to the project's production domain, locally to localhost.
+  metadataBase: new URL(
+    site.url ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000"),
+  ),
   title: `${site.name} — ${site.role}`,
   description,
   openGraph: {
