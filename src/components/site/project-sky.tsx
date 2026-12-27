@@ -31,7 +31,7 @@ const SPOTS: { id: string; photo: number; w: number; x: number; depth: number }[
   { id: "doable", photo: 0, w: 0.74, x: 0.1, depth: 0.96 },
   { id: "house", photo: 1, w: 0.68, x: 0.16, depth: 0.94 },
   { id: "house", photo: 0, w: 0.84, x: 0.08, depth: 1.04 },
-  { id: "facade", photo: 0, w: 0.76, x: 0.08, depth: 0.98 },
+  { id: "doable", photo: 2, w: 0.74, x: 0.09, depth: 0.98 },
   { id: "snow-globe", photo: 2, w: 0.72, x: 0.18, depth: 0.95 },
   { id: "tough-crowd", photo: 1, w: 0.7, x: 0.08, depth: 0.96 },
   { id: "heuristx", photo: 0, w: 0.76, x: 0.12, depth: 1 },
