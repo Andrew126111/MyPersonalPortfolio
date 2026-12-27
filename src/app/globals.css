@@ -161,6 +161,59 @@
   to { transform: scale(1.045) translate(-0.8%, 0.4%); }
 }
 
+/* Experience: boarding pass paper (experience.tsx). Two masks intersect: round notches at both
+   ends of the tear line, and a row of small bites along it so the torn edge looks perforated. */
+.pass-main,
+.pass-stub {
+  --notch: 11px;
+  mask-composite: intersect;
+}
+.pass-main {
+  border-radius: 20px 20px 0 0;
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, transparent 97%, black) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, black) right / 51% 100% no-repeat;
+  mask-composite: add;
+}
+.pass-stub {
+  border-radius: 0 0 20px 20px;
+  border-top: 2px dashed #c4bba4;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, transparent 97%, black) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, transparent 97%, black) right / 51% 100% no-repeat;
+  mask-composite: add;
+}
+@media (min-width: 640px) {
+  .pass-main {
+    border-radius: 20px 0 0 20px;
+    mask:
+      radial-gradient(circle 2.5px at 100% 50%, transparent 92%, black) top / 100% 10px repeat-y,
+      radial-gradient(circle var(--notch) at 100% 0, transparent 97%, black) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, black) bottom / 100% 51% no-repeat;
+    mask-composite: intersect, add;
+  }
+  .pass-stub {
+    border-radius: 0 20px 20px 0;
+    border-top: 0;
+    mask:
+      radial-gradient(circle 2.5px at 0 50%, transparent 92%, black) top / 100% 10px repeat-y,
+      radial-gradient(circle var(--notch) at 0 0, transparent 97%, black) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 0 100%, transparent 97%, black) bottom / 100% 51% no-repeat;
+    mask-composite: intersect, add;
+  }
+}
+.pass-barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    #141c2b 0 2px,
+    transparent 2px 5px,
+    #141c2b 5px 9px,
+    transparent 9px 11px,
+    #141c2b 11px 12px,
+    transparent 12px 16px
+  );
+}
+
 /* Projects: the photo you click grows into the project view (project-view.tsx). */
 ::view-transition-group(project-shot) {
   animation-duration: 0.55s;
