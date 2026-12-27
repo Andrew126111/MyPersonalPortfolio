@@ -14,8 +14,9 @@ export type Role = {
   /** big words on the ticket: what the work went from and to */
   route: { from: string; to: string };
   flight: string;
-  /** the ticket's one flat ink colour, like a printed ticket. Cream text sits on it. No gradients. */
-  ink: string;
+  /** coloured paper, like old carbon-copy tickets: the pass, and the slightly darker slip under it.
+      Everything on it is printed in near-black, so keep both light. */
+  paper: { pass: string; slip: string };
   /** the first stat is printed on the stub, the rest on the slip underneath */
   stats: Stat[];
   points: string[];
@@ -31,7 +32,7 @@ export const ROLES: Role[] = [
     summary: "Helped launch an AI-powered travel concierge, from flight search to checkout.",
     route: { from: "Search", to: "Checkout" },
     flight: "CT 300",
-    ink: "#b23a26", // brick red
+    paper: { pass: "#f0b7a0", slip: "#e3a48b" }, // salmon
     stats: [
       { value: 300, suffix: "+", label: "airlines searchable" },
       { value: 100, suffix: "%", label: "payment success in testing" },
@@ -53,7 +54,7 @@ export const ROLES: Role[] = [
     summary: "Built AI pipelines that turn messy market and competitor data into ready-to-use reports.",
     route: { from: "Hours", to: "<1 min" },
     flight: "WF 004",
-    ink: "#1d3d63", // navy
+    paper: { pass: "#efd98c", slip: "#e0c670" }, // butter
     stats: [
       { value: 4, label: "AI workflows shipped" },
       { value: 1, prefix: "<", suffix: " min", label: "to get insights (was hours)" },

@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <span className="block">
-      <span className="block font-mono text-xs text-[#5a6272]">{label}</span>
+      <span className="block font-mono text-xs text-[#3d4351]">{label}</span>
       <span className="block font-heading text-base leading-snug font-bold sm:text-[17px]">{children}</span>
     </span>
   );
@@ -83,10 +83,9 @@ function Pass({
           open ? "rotate-0" : cn(tilt, "hover:-translate-y-1.5 hover:rotate-0"),
         )}
       >
-        <span className="pass-main block min-w-0 flex-1 bg-[#f3eee0]">
+        <span className="pass-main block min-w-0 flex-1" style={{ backgroundColor: role.paper.pass }}>
           <span
-            className="flex items-center justify-between gap-4 px-5 py-2.5 text-[#f3eee0] sm:px-8 sm:py-3"
-            style={{ backgroundColor: role.ink }}
+            className="flex items-center justify-between gap-4 border-b-2 border-[#141c2b] px-5 py-2.5 sm:px-8 sm:py-3"
           >
             <span className="font-heading text-2xl font-bold tracking-[-0.02em] sm:text-[28px]">
               {role.company}
@@ -99,9 +98,9 @@ function Pass({
             <span className="flex items-center gap-3 sm:gap-6">
               <span className="font-heading text-[clamp(27px,5.2vw,60px)] leading-none font-bold tracking-[-0.045em]">{role.route.from}</span>
               <svg viewBox="0 0 120 36" className="h-7 min-w-8 flex-1 overflow-visible sm:h-9" aria-hidden="true">
-                <path d={ARC} fill="none" stroke="#b3aa93" strokeWidth="2" strokeLinecap="round" strokeDasharray="0.5 6" />
+                <path d={ARC} fill="none" stroke="#141c2b" strokeOpacity="0.55" strokeWidth="2" strokeLinecap="round" strokeDasharray="0.5 6" />
                 <g transform={calm ? "translate(60 8)" : undefined}>
-                  <path d="M10 0 L-7 -7 L-3 0 L-7 7Z" fill={role.ink} />
+                  <path d="M10 0 L-7 -7 L-3 0 L-7 7Z" fill="#141c2b" />
                   {!calm && <animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" path={ARC} />}
                 </g>
               </svg>
@@ -121,20 +120,20 @@ function Pass({
 
         <span
           className={cn(
-            "pass-stub flex shrink-0 origin-top-left items-end justify-between gap-6 bg-[#f3eee0] px-5 py-5 transition-transform duration-[900ms] ease-[cubic-bezier(0.3,1.5,0.5,1)] sm:w-[250px] sm:flex-col sm:items-stretch sm:px-7 sm:py-6",
+            "pass-stub flex shrink-0 origin-top-left items-end justify-between gap-6 px-5 py-5 transition-transform duration-[900ms] ease-[cubic-bezier(0.3,1.5,0.5,1)] sm:w-[250px] sm:flex-col sm:items-stretch sm:px-7 sm:py-6",
             open
               ? "translate-x-1.5 translate-y-3 rotate-[2.2deg] sm:translate-x-7 sm:translate-y-4 sm:rotate-[8deg]"
               : "group-hover:translate-y-1 group-hover:rotate-[1deg] sm:group-hover:translate-x-1.5 sm:group-hover:translate-y-0.5 sm:group-hover:rotate-[3deg]",
             hint && landed && !calm && "pass-hint",
           )}
-          style={{ animationDelay: `${1.3 + index * 0.9}s` }}
+          style={{ backgroundColor: role.paper.pass, animationDelay: `${1.3 + index * 0.9}s` }}
         >
           <span className="block">
-            <span className="block font-mono text-xs text-[#5a6272]">Flight {role.flight}</span>
-            <span className="mt-1 block font-heading text-[44px] leading-none font-bold tracking-[-0.04em] whitespace-nowrap sm:text-[54px]" style={{ color: role.ink }}>
+            <span className="block font-mono text-xs text-[#3d4351]">Flight {role.flight}</span>
+            <span className="mt-1 block font-heading text-[44px] leading-none font-bold tracking-[-0.04em] whitespace-nowrap sm:text-[54px]">
               <CountUp to={first.value} prefix={first.prefix} suffix={first.suffix} />
             </span>
-            <span className="mt-1 block text-sm text-[#3a4353]">{first.label}</span>
+            <span className="mt-1 block text-sm text-[#2f3542]">{first.label}</span>
           </span>
           <span className="flex flex-1 flex-col items-end gap-3 sm:flex-none sm:items-stretch">
             <span aria-hidden="true" className="pass-barcode block h-10 w-full max-w-[170px] sm:h-11 sm:max-w-none" />
@@ -158,12 +157,12 @@ function Pass({
         )}
       >
         <div className="overflow-hidden">
-          <div className="mb-3 rounded-b-2xl bg-[#e4dcc7] px-5 pt-9 pb-6 text-[#1b2434] sm:grid sm:grid-cols-[210px_1fr] sm:gap-x-10 sm:px-9 sm:pt-10 sm:pb-8">
+          <div className="mb-3 rounded-b-2xl px-5 pt-9 pb-6 text-[#1b2434] sm:grid sm:grid-cols-[210px_1fr] sm:gap-x-10 sm:px-9 sm:pt-10 sm:pb-8" style={{ backgroundColor: role.paper.slip }}>
             <dl className="flex gap-8 sm:flex-col sm:gap-6">
               {rest.map((s) => (
                 <div key={s.label} className="flex flex-1 flex-col-reverse justify-end sm:flex-none">
-                  <dt className="mt-1 text-sm leading-snug text-[#3a4353]">{s.label}</dt>
-                  <dd className="font-heading text-3xl leading-none font-bold tracking-[-0.03em] sm:text-4xl" style={{ color: role.ink }}>
+                  <dt className="mt-1 text-sm leading-snug text-[#2f3542]">{s.label}</dt>
+                  <dd className="font-heading text-3xl leading-none font-bold tracking-[-0.03em] sm:text-4xl">
                     {s.prefix}
                     {s.value}
                     {s.suffix}
@@ -176,12 +175,12 @@ function Pass({
               <ul className="mt-4 space-y-2.5">
                 {role.points.map((p) => (
                   <li key={p} className="flex gap-3 text-[15px] leading-relaxed">
-                    <span aria-hidden="true" className="mt-[9px] size-1.5 shrink-0 rounded-full" style={{ backgroundColor: role.ink }} />
+                    <span aria-hidden="true" className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[#141c2b]" />
                     {p}
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 font-mono text-xs leading-relaxed text-[#4d5667]">
+              <p className="mt-5 font-mono text-xs leading-relaxed text-[#2f3542]">
                 <span className="sr-only">Tools used: </span>
                 {role.stack.join("  ·  ")}
               </p>

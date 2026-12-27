@@ -177,7 +177,7 @@
 }
 .pass-stub {
   border-radius: 0 0 20px 20px;
-  border-top: 2px dashed #c4bba4;
+  border-top: 2px dashed rgb(20 28 43 / 0.45);
   mask:
     radial-gradient(circle var(--notch) at 0 0, transparent 97%, black) left / 51% 100% no-repeat,
     radial-gradient(circle var(--notch) at 100% 0, transparent 97%, black) right / 51% 100% no-repeat;
