@@ -202,6 +202,21 @@
     mask-composite: intersect, add;
   }
 }
+/* Hint that the stub tears: it peels up and settles back, four times, until a pass is opened. */
+.pass-hint {
+  animation: pass-peel 4.2s cubic-bezier(0.3, 1.4, 0.5, 1) 4;
+}
+@keyframes pass-peel {
+  0%, 26%, 100% { rotate: 0deg; translate: 0 0; }
+  9%, 14% { rotate: var(--peel, 1.6deg); translate: var(--peel-x, 2px) 5px; }
+}
+@media (min-width: 640px) {
+  .pass-hint { --peel: 5deg; --peel-x: 12px; }
+}
+.group:hover .pass-hint,
+.group:focus-visible .pass-hint {
+  animation: none;
+}
 .pass-barcode {
   background: repeating-linear-gradient(
     90deg,

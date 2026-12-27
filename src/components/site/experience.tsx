@@ -28,11 +28,22 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 const ARC = "M4 28 Q60 -12 116 28";
 
-function Pass({ role, index }: { role: Role; index: number }) {
+function Pass({
+  role,
+  index,
+  hint,
+  onUse,
+}: {
+  role: Role;
+  index: number;
+  /** nobody has opened a pass yet: let the stub peel up a few times to show that it tears */
+  hint: boolean;
+  onUse: () => void;
+}) {
   const calm = useCalm();
   const [open, setOpen] = useState(false);
+  const [landed, setLanded] = useState(false);
   const id = useId();
-  const [c1, c2] = role.colors;
   const [first, ...rest] = role.stats;
   const tilt = index % 2 ? "rotate-[1.1deg]" : "rotate-[-1.4deg]";
 
@@ -42,6 +53,7 @@ function Pass({ role, index }: { role: Role; index: number }) {
       initial={{ opacity: 0, x: index % 2 ? 80 : -80, rotate: index % 2 ? 5 : -5 }}
       whileInView={{ opacity: 1, x: 0, rotate: 0 }}
       viewport={{ once: true, amount: 0.3 }}
+      onViewportEnter={() => setLanded(true)}
       transition={calm ? { duration: 0 } : { type: "spring", stiffness: 70, damping: 15 }}
       className="relative [text-shadow:none]"
     >
@@ -62,16 +74,19 @@ function Pass({ role, index }: { role: Role; index: number }) {
         aria-expanded={open}
         aria-controls={`${id}-slip`}
         aria-label={`${open ? "Hide" : "Show"} what I did at ${role.company}`}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          setOpen((o) => !o);
+          onUse();
+        }}
         className={cn(
-          "group relative z-10 flex w-full flex-col text-left text-[#141c2b] drop-shadow-[0_26px_34px_rgb(0_0_0/0.45)] transition-[rotate,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:flex-row",
+          "group relative z-10 flex w-full cursor-pointer flex-col text-left text-[#141c2b] drop-shadow-[0_26px_34px_rgb(0_0_0/0.45)] transition-[rotate,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:flex-row",
           open ? "rotate-0" : cn(tilt, "hover:-translate-y-1.5 hover:rotate-0"),
         )}
       >
-        <span className="pass-main block min-w-0 flex-1 bg-[#f6f1e1]">
+        <span className="pass-main block min-w-0 flex-1 bg-[#f3eee0]">
           <span
-            className="flex items-center justify-between gap-4 px-5 py-2.5 text-white sm:px-8 sm:py-3"
-            style={{ background: `linear-gradient(90deg, ${c1}, ${c2})` }}
+            className="flex items-center justify-between gap-4 px-5 py-2.5 text-[#f3eee0] sm:px-8 sm:py-3"
+            style={{ backgroundColor: role.ink }}
           >
             <span className="font-heading text-2xl font-bold tracking-[-0.02em] sm:text-[28px]">
               {role.company}
@@ -86,7 +101,7 @@ function Pass({ role, index }: { role: Role; index: number }) {
               <svg viewBox="0 0 120 36" className="h-7 min-w-8 flex-1 overflow-visible sm:h-9" aria-hidden="true">
                 <path d={ARC} fill="none" stroke="#b3aa93" strokeWidth="2" strokeLinecap="round" strokeDasharray="0.5 6" />
                 <g transform={calm ? "translate(60 8)" : undefined}>
-                  <path d="M10 0 L-7 -7 L-3 0 L-7 7Z" fill={c2} />
+                  <path d="M10 0 L-7 -7 L-3 0 L-7 7Z" fill={role.ink} />
                   {!calm && <animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" path={ARC} />}
                 </g>
               </svg>
@@ -106,20 +121,26 @@ function Pass({ role, index }: { role: Role; index: number }) {
 
         <span
           className={cn(
-            "pass-stub flex shrink-0 origin-top-left items-end justify-between gap-6 bg-[#f6f1e1] px-5 py-5 transition-transform duration-[900ms] ease-[cubic-bezier(0.3,1.5,0.5,1)] sm:w-[250px] sm:flex-col sm:items-stretch sm:px-7 sm:py-6",
-            open && "translate-x-1.5 translate-y-3 rotate-[2.2deg] sm:translate-x-7 sm:translate-y-4 sm:rotate-[8deg]",
+            "pass-stub flex shrink-0 origin-top-left items-end justify-between gap-6 bg-[#f3eee0] px-5 py-5 transition-transform duration-[900ms] ease-[cubic-bezier(0.3,1.5,0.5,1)] sm:w-[250px] sm:flex-col sm:items-stretch sm:px-7 sm:py-6",
+            open
+              ? "translate-x-1.5 translate-y-3 rotate-[2.2deg] sm:translate-x-7 sm:translate-y-4 sm:rotate-[8deg]"
+              : "group-hover:translate-y-1 group-hover:rotate-[1deg] sm:group-hover:translate-x-1.5 sm:group-hover:translate-y-0.5 sm:group-hover:rotate-[3deg]",
+            hint && landed && !calm && "pass-hint",
           )}
+          style={{ animationDelay: `${1.3 + index * 0.9}s` }}
         >
           <span className="block">
             <span className="block font-mono text-xs text-[#5a6272]">Flight {role.flight}</span>
-            <span className="mt-1 block font-heading text-[44px] leading-none font-bold tracking-[-0.04em] whitespace-nowrap sm:text-[54px]" style={{ color: c2 }}>
+            <span className="mt-1 block font-heading text-[44px] leading-none font-bold tracking-[-0.04em] whitespace-nowrap sm:text-[54px]" style={{ color: role.ink }}>
               <CountUp to={first.value} prefix={first.prefix} suffix={first.suffix} />
             </span>
             <span className="mt-1 block text-sm text-[#3a4353]">{first.label}</span>
           </span>
           <span className="flex flex-1 flex-col items-end gap-3 sm:flex-none sm:items-stretch">
             <span aria-hidden="true" className="pass-barcode block h-10 w-full max-w-[170px] sm:h-11 sm:max-w-none" />
-            <span className="flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap group-hover:underline group-hover:underline-offset-4">
+            <span
+              className="flex min-h-11 items-center justify-center gap-1.5 rounded-md bg-[#141c2b] px-4 text-[15px] font-semibold whitespace-nowrap text-[#f3eee0] transition-colors duration-200 group-hover:bg-[#2b3547]"
+            >
               {open ? <Minus className="size-4" /> : <Plus className="size-4" />}
               {open ? "Put it back" : "See what I did"}
             </span>
@@ -137,12 +158,12 @@ function Pass({ role, index }: { role: Role; index: number }) {
         )}
       >
         <div className="overflow-hidden">
-          <div className="mb-3 rounded-b-2xl bg-[#e8e1cc] px-5 pt-9 pb-6 text-[#1b2434] sm:grid sm:grid-cols-[210px_1fr] sm:gap-x-10 sm:px-9 sm:pt-10 sm:pb-8">
+          <div className="mb-3 rounded-b-2xl bg-[#e4dcc7] px-5 pt-9 pb-6 text-[#1b2434] sm:grid sm:grid-cols-[210px_1fr] sm:gap-x-10 sm:px-9 sm:pt-10 sm:pb-8">
             <dl className="flex gap-8 sm:flex-col sm:gap-6">
               {rest.map((s) => (
                 <div key={s.label} className="flex flex-1 flex-col-reverse justify-end sm:flex-none">
                   <dt className="mt-1 text-sm leading-snug text-[#3a4353]">{s.label}</dt>
-                  <dd className="font-heading text-3xl leading-none font-bold tracking-[-0.03em] sm:text-4xl" style={{ color: c2 }}>
+                  <dd className="font-heading text-3xl leading-none font-bold tracking-[-0.03em] sm:text-4xl" style={{ color: role.ink }}>
                     {s.prefix}
                     {s.value}
                     {s.suffix}
@@ -155,7 +176,7 @@ function Pass({ role, index }: { role: Role; index: number }) {
               <ul className="mt-4 space-y-2.5">
                 {role.points.map((p) => (
                   <li key={p} className="flex gap-3 text-[15px] leading-relaxed">
-                    <span aria-hidden="true" className="mt-[9px] size-1.5 shrink-0 rounded-full" style={{ backgroundColor: c2 }} />
+                    <span aria-hidden="true" className="mt-[9px] size-1.5 shrink-0 rounded-full" style={{ backgroundColor: role.ink }} />
                     {p}
                   </li>
                 ))}
@@ -173,6 +194,7 @@ function Pass({ role, index }: { role: Role; index: number }) {
 }
 
 export function Experience() {
+  const [used, setUsed] = useState(false);
   return (
     <section
       id="experience"
@@ -184,13 +206,16 @@ export function Experience() {
         eyebrow="02 · Experience"
         title={
           <>
-            Where I&apos;ve been. <span className="text-soft/75">Tear a pass to see more.</span>
+            Where I&apos;ve been. <span className="text-soft/75">
+              <span className="pointer-coarse:hidden">Click</span>
+              <span className="hidden pointer-coarse:inline">Tap</span> a pass to open it.
+            </span>
           </>
         }
       />
       <div className="mx-auto max-w-[1060px] space-y-10 sm:space-y-14">
         {ROLES.map((role, i) => (
-          <Pass key={role.company} role={role} index={i} />
+          <Pass key={role.company} role={role} index={i} hint={!used} onUse={() => setUsed(true)} />
         ))}
       </div>
     </section>
